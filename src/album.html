@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Album — Photo Albums</title>
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/photos.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <div class="album-header-left">
+        <button id="btn-back" class="btn btn-ghost" aria-label="Back to albums">← Back</button>
+        <h1 id="album-title" class="album-title">Loading…</h1>
+      </div>
+      <button id="btn-add-photos" class="btn btn-primary">+ Add Photos</button>
+    </header>
+
+    <main class="page-content">
+      <div id="photo-grid" aria-label="Photos in album"></div>
+    </main>
+
+    <!-- Photo preview -->
+    <dialog id="preview-modal" class="preview-modal" aria-label="Photo preview">
+      <button id="preview-close" class="btn btn-ghost preview-close" aria-label="Close preview">✕</button>
+      <button id="preview-prev" class="btn btn-ghost preview-nav preview-prev" aria-label="Previous photo">‹</button>
+      <img id="preview-img" class="preview-img" src="" alt="Full size photo" />
+      <button id="preview-next" class="btn btn-ghost preview-nav preview-next" aria-label="Next photo">›</button>
+    </dialog>
+
+    <!-- Hidden file input -->
+    <input id="file-input" type="file" multiple accept="image/*" class="visually-hidden" />
+
+    <div class="toast-container" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./js/album-view-page.js"></script>
+  </body>
+</html>

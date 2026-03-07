@@ -1,0 +1,230 @@
+/* Album view header */
+.album-header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.album-title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Photo tile grid */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-3);
+}
+
+/* Photo tile */
+.photo-tile {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.photo-tile:hover {
+  box-shadow: var(--shadow-md);
+  transform: scale(1.02);
+}
+
+.photo-tile:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.photo-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-base);
+}
+
+.photo-tile:hover .photo-thumb {
+  transform: scale(1.05);
+}
+
+/* Tile action overlay */
+.photo-tile-actions {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  display: none;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  z-index: 5;
+  min-width: 120px;
+  overflow: hidden;
+}
+
+.photo-tile-menu-btn {
+  display: none;
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  background: rgba(255 255 255 / 0.9);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 2px var(--space-2);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  z-index: 4;
+  line-height: 1;
+}
+
+.photo-tile:hover .photo-tile-menu-btn,
+.photo-tile:focus-within .photo-tile-menu-btn {
+  display: flex;
+}
+
+.photo-tile-actions.open {
+  display: flex;
+}
+
+.photo-tile-action-item {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  color: var(--color-text-primary);
+}
+
+.photo-tile-action-item:hover {
+  background-color: var(--color-bg);
+}
+
+.photo-tile-action-item.danger {
+  color: var(--color-danger);
+}
+
+/* Upload progress bar */
+.upload-progress-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.upload-progress-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.upload-progress-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-border);
+  overflow: hidden;
+}
+
+.upload-progress-fill {
+  height: 100%;
+  background-color: var(--color-accent);
+  border-radius: var(--radius-full);
+  width: 0%;
+  transition: width var(--transition-base);
+}
+
+/* Photo preview modal */
+.preview-modal {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: rgba(0 0 0 / 0.92);
+  max-width: 100vw;
+  max-height: 100vh;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-modal[open] {
+  display: flex;
+}
+
+.preview-modal::backdrop {
+  background: transparent;
+}
+
+.preview-img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+}
+
+.preview-close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  color: white;
+  font-size: var(--font-size-xl);
+  background: rgba(255 255 255 / 0.15);
+  border-radius: var(--radius-full);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.preview-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  font-size: var(--font-size-3xl);
+  background: rgba(255 255 255 / 0.15);
+  border-radius: var(--radius-full);
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.preview-prev {
+  left: var(--space-4);
+}
+
+.preview-next {
+  right: var(--space-4);
+}
+
+/* Empty state — reused from albums.css pattern */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-16);
+  text-align: center;
+}
+
+.empty-state-message {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+}

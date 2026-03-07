@@ -1,0 +1,275 @@
+/* Album grid layout */
+.date-group {
+  margin-bottom: var(--space-10);
+}
+
+.date-group-heading {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-5);
+}
+
+/* Album card */
+.album-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow var(--transition-base), transform var(--transition-fast);
+  position: relative;
+}
+
+.album-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.album-card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.album-cover {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  background-color: var(--color-bg);
+}
+
+.album-cover-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-3xl);
+}
+
+.album-info {
+  padding: var(--space-3) var(--space-4);
+}
+
+.album-name {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.album-meta {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
+/* Card kebab menu */
+.album-card-actions {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: none;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  z-index: 5;
+  min-width: 120px;
+  overflow: hidden;
+}
+
+.album-card:hover .album-menu-btn,
+.album-card:focus-within .album-menu-btn {
+  display: flex;
+}
+
+.album-menu-btn {
+  display: none;
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  background: rgba(255 255 255 / 0.9);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  z-index: 4;
+  line-height: 1;
+}
+
+.album-card-actions.open {
+  display: flex;
+}
+
+.album-card-action-item {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  color: var(--color-text-primary);
+}
+
+.album-card-action-item:hover {
+  background-color: var(--color-bg);
+}
+
+.album-card-action-item.danger {
+  color: var(--color-danger);
+}
+
+/* Drag and drop states */
+.album-card[draggable='true'] {
+  cursor: grab;
+}
+
+.album-card.dragging {
+  opacity: 0.4;
+  transform: scale(0.97);
+}
+
+.album-card.drag-over {
+  border-color: var(--color-drag-border);
+  background-color: var(--color-drag-over);
+}
+
+/* Keyboard move indicator */
+.album-card .move-hint {
+  display: none;
+  position: absolute;
+  bottom: var(--space-2);
+  right: var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  background: rgba(255 255 255 / 0.85);
+  padding: 2px var(--space-1);
+  border-radius: var(--radius-sm);
+}
+
+.album-card:focus-visible .move-hint {
+  display: block;
+}
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-16);
+  text-align: center;
+}
+
+.empty-state-message {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+}
+
+/* Toast notifications */
+.toast-container {
+  position: fixed;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.toast {
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--transition-base), transform var(--transition-base);
+  pointer-events: auto;
+}
+
+.toast-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast-success {
+  background-color: var(--color-success);
+  color: #fff;
+}
+
+.toast-error {
+  background-color: var(--color-danger);
+  color: #fff;
+}
+
+.toast-info {
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
+/* Modal */
+.modal {
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 0;
+  max-width: 480px;
+  width: 90vw;
+}
+
+.modal::backdrop {
+  background: rgba(0 0 0 / 0.45);
+}
+
+.modal-inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.modal-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.modal-body {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
