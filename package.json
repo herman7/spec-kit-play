@@ -1,0 +1,27 @@
+{
+  "name": "photo-album-organizer",
+  "version": "1.0.0",
+  "description": "Local photo album organizer — Vite + vanilla JS + Node.js + SQLite",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch server/server.js & vite",
+    "build": "vite build",
+    "start": "NODE_ENV=production node server/server.js",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "test:all": "vitest run && playwright test",
+    "lint": "eslint src server",
+    "lint:fix": "eslint src server --fix"
+  },
+  "dependencies": {
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.42.1",
+    "@vitest/coverage-v8": "^4.0.18",
+    "eslint": "^10.0.2",
+    "vite": "^7.3.1",
+    "vitest": "^4.0.18"
+  }
+}
